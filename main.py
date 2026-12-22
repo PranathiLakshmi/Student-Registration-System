@@ -24,14 +24,32 @@ students = load_students()
 
 
 # Function to add students
+# Function to add students
 def add_student():
     print("\n--- Add Student ---")
 
-    name = input("Enter student name: ")
-    roll_no = input("Enter roll number: ")
-    department = input("Enter department: ")
-    email = input("Enter email: ")
+    name = input("Enter student name: ").strip()
+    roll_no = input("Enter roll number: ").strip()
+    department = input("Enter department: ").strip()
+    email = input("Enter email: ").strip()
 
+    # Check empty details
+    if not name or not roll_no or not department or not email:
+        print("All fields are required!")
+        return
+
+    # Check duplicate roll number
+    for student in students:
+        if student["roll_no"] == roll_no:
+            print("Roll number already exists!")
+            return
+
+    # Check email format
+    if "@" not in email or "." not in email.split("@")[-1]:
+        print("Please enter a valid email!")
+        return
+
+    # Create student dictionary
     student = {
         "name": name,
         "roll_no": roll_no,
@@ -43,8 +61,6 @@ def add_student():
     save_students()
 
     print("\nStudent registered successfully!")
-
-
 # Function to view students
 def view_students():
     print("\n--- Registered Students ---")
