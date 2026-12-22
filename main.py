@@ -1,17 +1,38 @@
-print("================================")
-print("   STUDENT REGISTRATION SYSTEM")
-print("================================")
+print("===== STUDENT REGISTRATION SYSTEM =====")
 
-name = input("Enter student name: ")
-roll_no = input("Enter roll number: ")
-department = input("Enter department: ")
-email = input("Enter email: ")
+# Create an empty list
+students = []
 
-print("\n----- STUDENT DETAILS -----")
+# Ask how many students to register
+n = int(input("How many students do you want to register? "))
 
-print("Student Name:", name)
-print("Roll Number:", roll_no)
-print("Department:", department)
-print("Email:", email)
+# Register students
+for i in range(n):
 
-print("\nRegistration completed successfully!")
+    print("\nEnter details of student", i + 1)
+
+    name = input("Enter student name: ")
+    roll_no = input("Enter roll number: ")
+    department = input("Enter department: ")
+    email = input("Enter email: ")
+
+    # Store details in dictionary
+    student = {
+        "name": name,
+        "roll_no": roll_no,
+        "department": department,
+        "email": email
+    }
+
+    # Add dictionary to list
+    students.append(student)
+
+print("\n===== ALL REGISTERED STUDENTS =====")
+
+# Display all students
+for student in students:
+
+    print("\nName:", student["name"])
+    print("Roll Number:", student["roll_no"])
+    print("Department:", student["department"])
+    print("Email:", student["email"])
