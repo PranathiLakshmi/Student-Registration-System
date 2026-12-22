@@ -57,13 +57,33 @@ def search_student():
         print("Student not found!")
 
 
+# Function to delete student
+def delete_student():
+    print("\n--- Delete Student ---")
+
+    delete_roll = input("Enter roll number to delete: ")
+
+    found = False
+
+    for student in students:
+        if student["roll_no"] == delete_roll:
+            students.remove(student)
+            print("\nStudent deleted successfully!")
+            found = True
+            break
+
+    if found == False:
+        print("Student not found!")
+
+
 # Main menu
 while True:
     print("\n===== STUDENT REGISTRATION SYSTEM =====")
     print("1. Add Student")
     print("2. View All Students")
     print("3. Search Student")
-    print("4. Exit")
+    print("4. Delete Student")
+    print("5. Exit")
 
     choice = input("Enter your choice: ")
 
@@ -77,6 +97,9 @@ while True:
         search_student()
 
     elif choice == "4":
+        delete_student()
+
+    elif choice == "5":
         print("Thank you for using the system!")
         break
 
