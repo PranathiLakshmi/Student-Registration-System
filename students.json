@@ -1,1 +1,8 @@
-README
+[
+    {
+        "name": "ravi",
+        "roll_no": "101",
+        "department": "cse",
+        "email": "ravi@gmail.com"
+    }
+]

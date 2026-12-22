@@ -1,4 +1,27 @@
-students = []
+import json
+
+# Load student details from JSON file
+def load_students():
+    try:
+        with open("students.json", "r") as file:
+            return json.load(file)
+
+    except FileNotFoundError:
+        return []
+
+    except json.JSONDecodeError:
+        return []
+
+
+# Save student details into JSON file
+def save_students():
+    with open("students.json", "w") as file:
+        json.dump(students, file, indent=4)
+
+
+# Load existing students
+students = load_students()
+
 
 # Function to add students
 def add_student():
@@ -17,6 +40,8 @@ def add_student():
     }
 
     students.append(student)
+    save_students()
+
     print("\nStudent registered successfully!")
 
 
@@ -65,6 +90,7 @@ def delete_student():
     for student in students:
         if student["roll_no"] == delete_roll:
             students.remove(student)
+            save_students()
             print("\nStudent deleted successfully!")
             found = True
             break
@@ -92,18 +118,19 @@ def update_student():
 
             if choice == "1":
                 student["name"] = input("Enter new name: ")
-                print("Name updated successfully!")
 
             elif choice == "2":
                 student["department"] = input("Enter new department: ")
-                print("Department updated successfully!")
 
             elif choice == "3":
                 student["email"] = input("Enter new email: ")
-                print("Email updated successfully!")
 
             else:
                 print("Invalid choice!")
+                return
+
+            save_students()
+            print("Student details updated successfully!")
 
             found = True
             break
