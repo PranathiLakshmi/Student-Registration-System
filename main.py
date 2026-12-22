@@ -17,7 +17,6 @@ def add_student():
     }
 
     students.append(student)
-
     print("\nStudent registered successfully!")
 
 
@@ -27,7 +26,6 @@ def view_students():
 
     if len(students) == 0:
         print("No students registered yet.")
-
     else:
         for student in students:
             print("\nName:", student["name"])
@@ -36,13 +34,36 @@ def view_students():
             print("Email:", student["email"])
 
 
+# Function to search student
+def search_student():
+    print("\n--- Search Student ---")
+
+    search_roll = input("Enter roll number to search: ")
+
+    found = False
+
+    for student in students:
+        if student["roll_no"] == search_roll:
+            print("\nStudent Found!")
+            print("Name:", student["name"])
+            print("Roll Number:", student["roll_no"])
+            print("Department:", student["department"])
+            print("Email:", student["email"])
+
+            found = True
+            break
+
+    if found == False:
+        print("Student not found!")
+
+
 # Main menu
 while True:
-
     print("\n===== STUDENT REGISTRATION SYSTEM =====")
     print("1. Add Student")
     print("2. View All Students")
-    print("3. Exit")
+    print("3. Search Student")
+    print("4. Exit")
 
     choice = input("Enter your choice: ")
 
@@ -53,6 +74,9 @@ while True:
         view_students()
 
     elif choice == "3":
+        search_student()
+
+    elif choice == "4":
         print("Thank you for using the system!")
         break
 
