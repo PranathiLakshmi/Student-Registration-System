@@ -75,3 +75,10 @@ Through this project, I practiced:
 ## Author
 
 Developed as a Python learning project.
+
+## Project Status
+
+This project is currently under development.
+
+New features and improvements are being added
+as part of my Python learning journey.
